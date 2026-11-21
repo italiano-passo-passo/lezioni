@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Italiano passo passo — Prontuario di grammatica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<!--
+  ITALIANO PASSO PASSO — PRONTUARIO DI GRAMMATICA (движок)
+  Этот файл не меняется. Оглавление — prontuario/indice.js, каждая тема — prontuario/T{номер}.js.
+  Ссылки для учеников:  Prontuario.html?l=A1  (только A1)   ·   Prontuario.html?l=A2  (A1 + A2)
+  Без параметра — версия преподавателя: все уровни и переключатель уровня.
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--ink:#262626;--soft:#6B6B6B;--paper2:#F4F5F5;
+  --bord:#7A1E2C;--verde:#5E7A3A;--rosso:#B4493B;--mare:#2F6F86;--sole:#C59A45;
+  --mare-tint:#E6EFF2;--rosso-tint:#F7E6E2;--sole-tint:#F7F1E3;--verde-tint:#E9EFDF;
+  --line:#DDE0DF;--gsheet:#EAF3F8;--gink:#1F4E66;
+  --title:"Playfair Display",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --fs:1;color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(clamp(16px,1.15vw + 6px,22px) * var(--fs));scroll-padding-top:4.5em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:14px;background:linear-gradient(to right,#1F8A50 0 5px,transparent 5px 9px,#C8312B 9px 14px);z-index:60}
+a{color:var(--mare)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rosso);outline-offset:2px}
+h1,h2,h3{font-family:var(--title);color:var(--bord);line-height:1.15;font-weight:700;margin:0 0 .4em}
+
+/* ===== верхняя строка ===== */
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 30px;background:#fff;border-bottom:1px solid var(--line);font-size:.82rem}
+.bar .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bord);font-weight:600;min-width:0}
+.bar .logo svg{width:40px;height:40px;flex:none}
+.bar .logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .logo i{font-family:var(--title);font-style:italic;color:var(--mare)}
+.lvbadge{font-weight:700;color:#fff;background:var(--bord);border-radius:20px;padding:1px 10px;white-space:nowrap}
+.bar .sp{flex:1}
+.search{position:relative}
+.search input{width:15em;max-width:42vw;border:1px solid var(--line);border-radius:20px;padding:3px 12px 3px 30px;background:var(--paper2)}
+.search input:focus{outline:none;border-color:var(--mare);background:#fff}
+.search::before{content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-52%);color:var(--soft);font-size:1.1em}
+.tbtn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:2px 11px;font-weight:600;white-space:nowrap}
+.tbtn:hover{border-color:var(--ink)}
+#menuBtn{display:none}
+#lvSel{border:1px solid var(--line);border-radius:20px;padding:2px 8px;background:#fff;font-weight:600}
+
+/* ===== раскладка ===== */
+.wrap{display:grid;grid-template-columns:minmax(15em,19em) 1fr;min-height:calc(100vh - 53px)}
+.side{position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto;border-right:1px solid var(--line);padding:14px 12px 30px 30px;font-size:.84rem;background:#fff}
+.side h4{font-family:var(--body);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 0 4px}
+.side h4:first-child{margin-top:0}
+.side a{display:flex;gap:6px;padding:3px 6px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.3}
+.side a b{color:var(--rosso);min-width:2.1em;font-variant-numeric:tabular-nums}
+.side a:hover{background:var(--paper2)}
+.side a.cur{background:var(--mare-tint);color:var(--gink);font-weight:600}
+.side a.off{color:#A9AEAC}
+.side a.off b{color:#C3C7C6}
+.side .home{font-weight:700;color:var(--bord);margin-bottom:4px}
+main{padding:26px clamp(20px,5vw,90px) 60px clamp(20px,3vw,48px);min-width:0;max-width:62em}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  #menuBtn{display:inline-block}
+  .side{position:fixed;top:53px;left:0;bottom:0;align-self:auto;width:min(21em,88vw);z-index:45;transform:translateX(-105%);transition:transform .25s;box-shadow:0 10px 40px -10px rgba(0,0,0,.4);max-height:none}
+  body.menu .side{transform:none}
+  body.menu::after{content:"";position:fixed;inset:53px 0 0;background:rgba(0,0,0,.25);z-index:44}
+  .bar .logo span{display:none}
+  .search input{width:9em}
+  main{padding:18px 16px 90px 28px}
+}
+@media (max-width:520px){.bar{gap:7px;padding:6px 10px 6px 24px}.tbtn.opt{display:none}}
+
+/* ===== обложка ===== */
+.cover{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:6px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.cover svg{width:110px;height:110px}
+.kind{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--rosso);font-size:.95rem;margin-bottom:6px}
+.kind::after{content:"";flex:1;height:1px;background:var(--line)}
+.cover h1{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:0}
+.cover .l2{display:block;font-family:var(--body);font-weight:600;color:var(--soft);font-size:.36em;margin-top:.45em;line-height:1.3}
+.ladder{display:flex;align-items:flex-end;gap:4px;margin-top:16px;max-width:300px}
+.ladder span{flex:1;background:var(--line);color:var(--soft);font-size:.75rem;font-weight:600;text-align:center;padding-top:3px;border-radius:2px 2px 0 0}
+.ladder span.done{background:var(--rosso-tint);color:var(--bord)}
+.ladder span.on{background:var(--bord);color:#fff}
+.ladder span:nth-child(1){height:22px}.ladder span:nth-child(2){height:30px}.ladder span:nth-child(3){height:38px}.ladder span:nth-child(4){height:46px}.ladder span:nth-child(5){height:54px}
+@media (max-width:640px){.cover{grid-template-columns:1fr;gap:10px}.cover svg{width:74px;height:74px}}
+.how{padding:12px 16px;border-left:3px solid var(--sole);background:var(--sole-tint);border-radius:0 8px 8px 0;margin:0 0 26px}
+.how p{margin:0 0 .4em}.how p:last-child{margin:0}
+.toc-sec{margin:0 0 22px}
+.toc-sec h2{font-size:1.35rem;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}
+.toc-sec h2 .rn{color:var(--rosso)}
+.toc-sec h2 small{font-family:var(--body);font-weight:400;font-style:italic;color:var(--soft);font-size:.65em}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:6px 18px}
+.toc-list a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}
+.toc-list a:hover{border-color:var(--mare);background:var(--mare-tint)}
+.toc-list a b{color:var(--rosso);min-width:2.2em;font-variant-numeric:tabular-nums}
+.toc-list a i{display:block;color:var(--soft);font-size:.85em}
+.toc-list a.off{color:#A9AEAC;border-style:dashed;pointer-events:none}
+.toc-list a.off b{color:#C3C7C6}
+.wip{font-size:.72em;color:var(--soft);font-style:italic;white-space:nowrap;margin-left:auto}
+.lt{display:inline-block;font-size:.7rem;font-weight:700;border-radius:20px;padding:0 7px;line-height:1.6;vertical-align:middle;margin-left:auto;white-space:nowrap;background:var(--paper2);color:var(--soft)}
+.lt.A1{background:var(--verde-tint);color:var(--verde)}
+.lt.A2{background:var(--mare-tint);color:var(--mare)}
+.lt.B1{background:var(--sole-tint);color:#8A6A22}
+
+/* ===== тема ===== */
+.t-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.t-head h1{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0}
+.t-head h1 .num{color:var(--rosso)}
+.t-head .l2{display:block;font-family:var(--title);font-style:italic;font-weight:600;color:var(--mare);font-size:.55em;margin-top:.25em}
+.t-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.t-tags .lt{margin:0;font-size:.78rem}
+.intro{font-size:1.08em}
+.minitoc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 22px;padding:0;list-style:none;font-size:.86rem}
+.minitoc a{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 12px;text-decoration:none;color:var(--ink)}
+.minitoc a:hover{border-color:var(--mare);color:var(--mare)}
+.sez{margin:0 0 28px}
+.sez h2{font-size:1.4rem}
+.sez h2 .sn{margin-right:.35em}
+.sez h2 .sn{color:var(--rosso);font-variant-numeric:tabular-nums}
+.sez h2 .lt{margin-left:4px}
+.sez p{margin:0 0 .7em}
+.sez ul.dot{margin:0 0 .8em;padding-left:1.3em}
+.sez ul.dot li{margin:.2em 0}
+.it{font-weight:600;color:var(--gink)}
+.t{color:var(--rosso);font-weight:600;white-space:nowrap}
+.r{font-style:italic;color:var(--soft)}
+u.k{text-decoration-color:var(--rosso);text-decoration-thickness:2px;text-underline-offset:3px}
+.ex{list-style:none;margin:6px 0 14px;padding:10px 16px;background:var(--paper2);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--exw,15em),1fr));gap:4px 26px}
+.ex.one{grid-template-columns:1fr}
+.ex li{line-height:1.45;padding:2px 0}
+.ex li .it{font-size:1.05em}
+.ex li .r::before{content:"— ";font-style:normal}
+.tw{overflow-x:auto;margin:6px 0 14px;max-width:100%}
+table.tab{border-collapse:collapse;min-width:min(100%,30em)}
+table.tab th,table.tab td{border:1px solid var(--line);padding:.35em .75em;text-align:left;vertical-align:top}
+table.tab thead th{background:var(--mare);color:#fff;font-weight:600}
+table.tab tbody tr:nth-child(even) td{background:#FAFBFB}
+table.tab td:first-child{font-weight:700;color:var(--bord)}
+table.tab.plain td:first-child{font-weight:400;color:inherit}
+.cap{font-size:.86em;color:var(--soft);margin:-8px 0 14px}
+.box{border-radius:0 8px 8px 0;padding:10px 16px;margin:6px 0 14px}
+.box > b:first-child{display:block;font-family:var(--title);font-size:1.02em;margin-bottom:3px}
+.box p:last-child{margin-bottom:0}
+.box.nb{border-left:3px solid var(--sole);background:var(--sole-tint)}
+.box.nb > b:first-child{color:#8A6A22}
+.box.ru{border-left:3px solid var(--mare);background:var(--gsheet)}
+.box.ru > b:first-child{color:var(--gink)}
+.err{list-style:none;padding:0;margin:0 0 10px}
+.err li{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--line)}
+.err .no{color:var(--rosso)}
+.err .no s{text-decoration-thickness:1.5px}
+.err .si{color:var(--verde);font-weight:600}
+.err .si::before{content:"✓ "}
+.err .why{grid-column:1/-1;color:var(--soft);font-size:.9em}
+@media (max-width:640px){.err li{grid-template-columns:1fr}}
+.quiz{list-style:none;padding:0;margin:0;counter-reset:q}
+.quiz > li{counter-increment:q;padding:10px 0 10px 2em;border-bottom:1px solid var(--line);position:relative}
+.quiz > li::before{content:counter(q)".";position:absolute;left:0;top:10px;font-weight:700;color:var(--rosso)}
+.qo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qo button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:1px 14px;font-weight:600}
+.qo button:hover{border-color:var(--ink)}
+.qo button.ok{background:var(--verde-tint);border-color:var(--verde);color:var(--verde)}
+.qo button.ko{background:var(--rosso-tint);border-color:var(--rosso);color:var(--rosso);text-decoration:line-through}
+.qw{display:none;margin-top:6px;font-size:.92em;color:var(--verde)}
+.qw::before{content:"✓ "}
+li.done .qw{display:block}
+.qscore{margin-top:10px;font-family:var(--title);font-style:italic;font-weight:600;color:var(--verde);font-size:1.1rem;min-height:1.4em}
+.vedi{display:flex;flex-wrap:wrap;gap:8px}
+.vedi a,.vedi span{border:1px solid var(--line);border-radius:8px;padding:4px 12px;text-decoration:none;color:var(--ink)}
+.vedi a b,.vedi span b{color:var(--rosso)}
+.vedi a:hover{border-color:var(--mare)}
+.vedi span{color:#A9AEAC;border-style:dashed}
+.pratica a{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--bord);background:var(--bord);color:#fff;border-radius:6px;padding:4px 14px;text-decoration:none;font-weight:600}
+a.ref{font-weight:600;text-decoration:none;border-bottom:1px dotted var(--mare)}
+span.ref{color:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;max-width:48%}
+.pn a:hover{border-color:var(--mare)}
+.pn a small{display:block;color:var(--soft);font-size:.8em}
+.pn a.nx{text-align:right;margin-left:auto}
+.folio{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sig{display:flex;align-items:center;gap:8px}
+.sig svg{width:30px;height:30px}
+.msg{padding:30px 0;color:var(--soft)}
+.res{list-style:none;padding:0;margin:0}
+.res li{padding:10px 0;border-bottom:1px solid var(--line)}
+.res a{font-weight:600;text-decoration:none}
+.res small{display:block;color:var(--soft)}
+mark{background:#FFE34D;color:inherit;border-radius:2px}
+@media print{
+  body::before{position:absolute;height:100%}
+  .bar,.side,.pn,.minitoc,.qo,.qscore{display:none!important}
+  .wrap{display:block}main{max-width:none;padding:0 0 0 24px}
+  li.done .qw,.qw{display:block}
+  .sez,.box,.tw,.ex{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="tbtn" id="menuBtn" type="button" aria-label="Оглавление">☰ Indice</button>
+  <a class="logo" href="#" id="homeLink"><svg class="ipl" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110.0" cy="110.0" r="109.5" fill="#FFFFFF" stroke="#DDE0DF" stroke-width="1.0"/><path transform="translate(59.3 0)" d="M25.7048 110.3608 27.9312 111.77759999999999Q22.5676 119.77239999999999 19.0762 122.6566Q15.5848 125.54079999999999 11.0308 125.54079999999999Q7.8936 125.54079999999999 5.9708000000000006 123.76979999999999Q4.048 121.99879999999999 4.048 119.1652Q4.048 116.8376 5.3636 112.1824L11.2332 90.42439999999999Q11.9416 87.38839999999999 11.9416 86.37639999999999Q11.9416 84.7572 10.575399999999998 84.0994Q9.2092 83.4416 5.9708 83.4416V80.7092Q17.71 79.79839999999999 26.4132 77.87559999999999L17.204 111.6764Q16.2932 114.8136 16.2932 116.9388Q16.2932 117.54599999999999 16.7486 118.00139999999999Q17.204 118.4568 17.8112 118.4568Q19.8352 118.4568 25.7048 110.3608ZM23.4784 55.30799999999999Q26.312 55.30799999999999 28.3866 57.331999999999994Q30.461199999999998 59.355999999999995 30.461199999999998 62.1896Q30.461199999999998 65.0232 28.437199999999997 66.9966Q26.4132 68.97 23.4784 68.97Q20.6448 68.97 18.722 66.946Q16.7992 64.922 16.7992 61.987199999999994Q16.7992 59.355999999999995 18.8232 57.331999999999994Q20.8472 55.30799999999999 23.4784 55.30799999999999Z" fill="#7A1E2C"/><path transform="translate(59.3 0)" d="M35.824799999999996 83.4416V80.7092Q41.3908 80.102 55.3564 77.87559999999999L51.5108 89.5136Q55.9636 83.2392 59.6574 80.5574Q63.351200000000006 77.87559999999999 67.7028 77.87559999999999Q72.7628 77.87559999999999 75.6976 81.2152Q78.6324 84.5548 78.6324 90.1208Q78.6324 103.2768 69.7268 114.6112Q60.8212 125.9456 50.599999999999994 125.9456Q48.07 125.9456 43.7184 123.7192L42.504 127.8684Q39.974000000000004 137.3812 39.974000000000004 139.304Q39.974000000000004 141.1256 41.3908 141.834Q42.8076 142.5424 46.552 142.6436V145.376H21.3532V142.6436H21.9604Q25.0976 142.6436 26.4132 141.2268Q27.7288 139.81 28.9432 135.1548L39.0632 95.88919999999999Q41.2896 87.4896 41.2896 85.9716Q41.2896 84.5548 40.2776 84.0994Q39.2656 83.644 35.824799999999996 83.4416ZM65.9824 90.222Q65.9824 87.89439999999999 64.8186 86.4776Q63.654799999999994 85.0608 61.732 85.0608Q60.416399999999996 85.0608 59.151399999999995 85.5668Q57.886399999999995 86.0728 56.874399999999994 87.1354Q55.8624 88.198 54.9516 89.26059999999998Q54.040800000000004 90.32319999999999 53.2312 92.0436Q52.4216 93.764 51.8144 94.92779999999999Q51.2072 96.0916 50.6 97.96379999999999Q49.9928 99.836 49.6892 100.6962Q49.3856 101.5564 48.9302 103.1756Q48.4748 104.7948 48.4748 104.896Q44.9328 116.8376 44.9328 118.76039999999999Q44.9328 120.27839999999999 46.0966 121.341Q47.260400000000004 122.4036 48.879599999999996 122.4036Q52.522800000000004 122.4036 55.8624 118.305Q59.202 114.2064 61.3272 108.691Q63.4524 103.1756 64.7174 98.0144Q65.9824 92.8532 65.9824 90.222Z" fill="#7A1E2C"/><circle cx="149.1" cy="117.0" r="7.6" fill="#B4493B"/><rect x="83.8" y="159.2" width="17.5" height="5.0" fill="#1F8A50"/><rect x="101.3" y="159.2" width="17.5" height="5.0" fill="#FFFFFF" stroke="#DDE0DF" stroke-width="0.5"/><rect x="118.7" y="159.2" width="17.5" height="5.0" fill="#C8312B"/></svg><span>Italiano passo passo — <i>Prontuario di grammatica</i></span></a>
+  <span class="lvbadge" id="lvBadge"></span>
+  <select id="lvSel" hidden aria-label="Уровень"><option value="">Tutti</option><option>A1</option><option>A2</option></select>
+  <span class="sp"></span>
+  <label class="search"><input id="q" type="search" placeholder="Cerca… / Поиск" autocomplete="off"></label>
+  <button class="tbtn opt" id="fsMinus" type="button" title="Текст меньше">A−</button>
+  <button class="tbtn opt" id="fsPlus" type="button" title="Текст больше">A+</button>
+  <button class="tbtn opt" id="printBtn" type="button" title="Распечатать или сохранить тему в PDF">🖨</button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Оглавление"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="prontuario/indice.js"></script>
+<script>
+(function(){
+'use strict';
+const LOGO=document.querySelector('.logo svg').outerHTML;
+const LVS=['A1','A2','B1','B2','C1'];
+const BASE='prontuario/';
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IDX=window.PRONT_INDICE||[];
+const ALL=[];IDX.forEach(s=>s.temi.forEach(t=>{t.sec=s;ALL.push(t)}));
+const BYN=Object.fromEntries(ALL.map(t=>[t.n,t]));
+
+/* ===== уровень ===== */
+const par=new URLSearchParams(location.search);
+const pL=(par.get('l')||'').toUpperCase();
+const TEACHER=!LVS.includes(pL);
+let LV=pL;
+if(TEACHER){try{LV=localStorage.getItem('pront:lv')||''}catch(e){}const s=$('#lvSel');s.hidden=false;s.value=LV;s.onchange=()=>{LV=s.value;try{localStorage.setItem('pront:lv',LV)}catch(e){}buildSide();route()}}
+const lvOk=lv=>!LV||LVS.indexOf(lv||'A1')<=LVS.indexOf(LV);
+const visible=t=>lvOk(t.lv);
+const lvName=()=>LV?(LV==='A1'?'A1':'A1 – '+LV):'Tutti i livelli';
+$('#lvBadge').textContent=TEACHER?'Insegnante':'Livello '+LV;
+/* метки уровней у темы: в A1 не показываем, выше — показываем */
+const showTags=()=>LV!=='A1';
+
+/* ===== размер текста ===== */
+let FS=1;try{FS=+localStorage.getItem('pront:fs')||1}catch(e){}
+const setFS=v=>{FS=Math.max(.8,Math.min(1.5,Math.round(v*10)/10));document.documentElement.style.setProperty('--fs',FS);try{localStorage.setItem('pront:fs',FS)}catch(e){}};
+setFS(FS);$('#fsMinus').onclick=()=>setFS(FS-.1);$('#fsPlus').onclick=()=>setFS(FS+.1);
+$('#printBtn').onclick=()=>window.print();
+$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('.side,#menuBtn'))document.body.classList.remove('menu')});
+
+/* ===== загрузка тем ===== */
+const CACHE={},WAIT={};
+window.PRONT={tema(o){CACHE[String(o.n)]=o;(WAIT[String(o.n)]||[]).forEach(f=>f(o));delete WAIT[String(o.n)]}};
+function file(n){return BASE+'T'+String(n).padStart(2,'0')+'.js'}
+function load(n){n=String(n);return new Promise((ok,ko)=>{if(CACHE[n])return ok(CACHE[n]);
+  if(WAIT[n]){WAIT[n].push(ok);return}WAIT[n]=[ok];const s=document.createElement('script');s.src=file(n);
+  s.onerror=()=>{delete WAIT[n];s.remove();ko(new Error('nofile'))};document.head.append(s)})}
+
+/* ===== боковое оглавление ===== */
+function buildSide(){
+  let h='<a class="home" href="#">⌂ Indice · Оглавление</a>';
+  IDX.forEach(s=>{const v=s.temi.filter(visible);if(!v.length)return;
+    h+='<h4>'+esc(s.n)+'. '+esc(s.ru)+'</h4>'+v.map(t=>'<a href="#'+t.n+'" data-n="'+t.n+'" class="'+(t.ok?'':'off')+'"><b>§'+t.n+'</b><span>'+esc(t.ru)+'</span></a>').join('')});
+  $('#side').innerHTML=h;
+}
+function markSide(n){$$('#side a[data-n]').forEach(a=>a.classList.toggle('cur',a.dataset.n===String(n)))}
+
+/* ===== главная ===== */
+function ladder(){const cur=LVS.indexOf(LV);return '<div class="ladder" aria-label="Livelli A1–C1">'+LVS.map((x,k)=>'<span class="'+(k===cur?'on':(cur>=0&&k<cur?'done':''))+'">'+x+'</span>').join('')+'</div>'}
+function home(){
+  document.title='Italiano passo passo — Prontuario di grammatica';markSide(null);
+  let h='<section class="cover">'+LOGO+'<div><span class="kind">Italiano passo passo</span><h1>Prontuario di grammatica<span class="l2">Справочник по грамматике итальянского языка · '+esc(lvName())+'</span></h1>'+ladder()+'</div></section>'
+   +'<div class="how"><p>Справочник содержит систематическое изложение итальянской грамматики: от алфавита и правил чтения до глагольных времён. Темы пронумерованы и расположены в порядке, принятом в академических грамматиках; их можно читать подряд или открывать по мере необходимости.</p>'
+   +'<p>Каждая тема включает правило, таблицы и примеры, сопоставление с русским языком, типичные ошибки и короткую самопроверку. Ссылки вида <a class="ref" href="#1">§1</a> ведут к связанным темам. Темы, отмеченные серым, находятся в работе и появятся позже.</p></div>';
+  IDX.forEach(s=>{const v=s.temi.filter(visible);if(!v.length)return;
+    h+='<section class="toc-sec"><h2><span class="rn">'+esc(s.n)+'.</span> '+esc(s.ru)+' <small>'+esc(s.it)+'</small></h2><ul class="toc-list">'
+     +v.map(t=>'<li><a href="#'+t.n+'" class="'+(t.ok?'':'off')+'"><b>§'+t.n+'</b><span>'+esc(t.ru)+'<i>'+esc(t.it)+'</i></span>'+(t.ok?(showTags()?'<span class="lt '+t.lv+'">'+t.lv+'</span>':''):'<span class="wip">в работе</span>')+'</a></li>').join('')+'</ul></section>'});
+  h+=folio();$('#main').innerHTML=h;
+}
+function folio(){return '<footer class="folio"><span class="sig">'+LOGO+'Italiano passo passo · un passo alla volta</span><span>Prontuario di grammatica · '+esc(lvName())+'</span></footer>'}
+
+/* ===== отрисовка блоков ===== */
+function refs(h){return String(h).replace(/\{§(\d+[a-z]?)(?:\.(\d+))?\}/g,(m,n,s)=>{const t=BYN[n];const lab='§'+n+(s?'.'+s:'');
+  if(t&&visible(t)&&t.ok)return '<a class="ref" href="#'+n+(s?'.'+s:'')+'" title="'+esc(t.ru)+'">'+lab+'</a>';
+  return '<span class="ref" title="'+esc(t?t.ru+(visible(t)?' — в работе':' — уровень '+t.lv):'')+'">'+lab+'</span>'})}
+function block(b){
+  if(typeof b==='string')return '<p>'+refs(b)+'</p>';
+  if(b.lv&&!lvOk(b.lv))return '';
+  if(b.ul)return '<ul class="dot">'+b.ul.map(x=>'<li>'+refs(x)+'</li>').join('')+'</ul>';
+  if(b.ex)return '<ul class="ex'+(b.one?' one':'')+'"'+(b.w?' style="--exw:'+b.w+'"':'')+'>'+b.ex.map(e=>'<li><span class="it">'+e[0]+'</span>'+(e[2]?' <span class="t">'+e[2]+'</span>':'')+(e[1]?' <span class="r">'+e[1]+'</span>':'')+'</li>').join('')+'</ul>';
+  if(b.tab){const T=b.tab;return '<div class="tw"><table class="tab'+(T.plain?' plain':'')+'"><thead><tr>'+T.h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+T.r.map(r=>'<tr>'+r.map(c=>'<td>'+refs(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(T.cap?'<p class="cap">'+refs(T.cap)+'</p>':'')}
+  if(b.nb)return '<div class="box nb"><b>'+(b.t||'Обратите внимание')+'</b>'+wrapP(b.nb)+'</div>';
+  if(b.ru)return '<div class="box ru"><b>'+(b.t||'Сравните с русским языком')+'</b>'+wrapP(b.ru)+'</div>';
+  if(b.html)return refs(b.html);
+  return '';
+}
+const wrapP=x=>(Array.isArray(x)?x:[x]).map(p=>'<p>'+refs(p)+'</p>').join('');
+function topic(T,n,secN){
+  const meta=BYN[n]||{};const S=T.sez||[];
+  const tagLv=[...new Set([T.lv||meta.lv,...S.map(s=>s.lv).filter(Boolean)])].filter(lvOk);
+  let h='<header class="t-head"><span class="kind">'+esc(meta.sec?meta.sec.n+'. '+meta.sec.ru:'')+'</span><h1><span class="num">§'+esc(n)+'.</span> '+esc(T.ru||meta.ru)+'<span class="l2">'+esc(T.it||meta.it)+'</span></h1>'
+    +(showTags()?'<div class="t-tags">'+tagLv.map(l=>'<span class="lt '+l+'">'+l+'</span>').join('')+'</div>':'')+'</header>';
+  if(T.intro)h+='<p class="intro">'+refs(T.intro)+'</p>';
+  const vis=S.map((s,i)=>({s,i})).filter(o=>lvOk(o.s.lv));
+  const extra=[];if(T.errori&&T.errori.length)extra.push(['err','Типичные ошибки']);if(T.quiz&&T.quiz.length)extra.push(['quiz','Проверьте себя']);
+  h+='<ul class="minitoc">'+vis.map(o=>'<li><a href="#'+n+'.'+(o.i+1)+'">'+n+'.'+(o.i+1)+' '+esc(o.s.h)+'</a></li>').join('')+extra.map(e=>'<li><a href="#'+n+'.'+e[0]+'">'+e[1]+'</a></li>').join('')+'</ul>';
+  vis.forEach(o=>{h+='<section class="sez" id="s'+n+'.'+(o.i+1)+'"><h2><span class="sn">'+n+'.'+(o.i+1)+'</span> '+esc(o.s.h)+(o.s.lv&&showTags()&&o.s.lv!==(T.lv||meta.lv)?'<span class="lt '+o.s.lv+'">'+o.s.lv+'</span>':'')+'</h2>'+o.s.b.map(block).join('')+'</section>'});
+  if(T.errori&&T.errori.length){const E=T.errori.filter(e=>lvOk(e.lv));h+='<section class="sez" id="s'+n+'.err"><h2>Типичные ошибки</h2><ul class="err">'+E.map(e=>'<li><span class="no">✗ <s>'+e.no+'</s></span><span class="si">'+e.si+'</span>'+(e.why?'<span class="why">'+refs(e.why)+'</span>':'')+'</li>').join('')+'</ul></section>'}
+  if(T.quiz&&T.quiz.length){const Q=T.quiz.filter(q=>lvOk(q.lv));h+='<section class="sez" id="s'+n+'.quiz"><h2>Проверьте себя</h2><p class="r" style="font-style:normal">Выберите правильный ответ. После выбора появится пояснение.</p><ol class="quiz">'
+    +Q.map((q,k)=>{const o=q.o.map((x,j)=>({x,j}));for(let i=o.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[o[i],o[r]]=[o[r],o[i]]}
+      return '<li data-k="'+k+'"><span>'+q.q+'</span><div class="qo">'+o.map(z=>'<button type="button" data-ok="'+(z.j===(q.a||0)?1:0)+'">'+z.x+'</button>').join('')+'</div><div class="qw">'+refs(q.why||'')+'</div></li>'}).join('')+'</ol><div class="qscore" aria-live="polite"></div></section>'}
+  const V=(T.vedi||[]).map(String);
+  if(V.length)h+='<section class="sez"><h2>См. также</h2><div class="vedi">'+V.map(v=>{const t=BYN[v];if(!t)return '';const ok=t.ok&&visible(t);return ok?'<a href="#'+v+'"><b>§'+v+'</b> '+esc(t.ru)+'</a>':'<span><b>§'+v+'</b> '+esc(t.ru)+'</span>'}).join('')+'</div></section>';
+  const P=(T.pratica||[]).filter(p=>lvOk(p.lv));
+  if(P.length)h+='<section class="sez pratica"><h2>Потренироваться</h2>'+P.map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.t)+'</a>').join('')+'</section>';
+  const L=ALL.filter(t=>visible(t)&&t.ok),i=L.findIndex(t=>t.n===String(n));const pv=L[i-1],nx=L[i+1];
+  h+='<nav class="pn">'+(pv?'<a href="#'+pv.n+'"><small>‹ Предыдущая тема</small>§'+pv.n+'. '+esc(pv.ru)+'</a>':'<span></span>')+(nx?'<a class="nx" href="#'+nx.n+'"><small>Следующая тема ›</small>§'+nx.n+'. '+esc(nx.ru)+'</a>':'')+'</nav>'+folio();
+  const M=$('#main');M.innerHTML=h;
+  /* самопроверка */
+  const qs=$$('.quiz > li',M);const score=()=>{const d=qs.filter(l=>l.classList.contains('done'));if(!d.length)return;const g=d.filter(l=>l.dataset.r==='1').length;
+    $('.qscore',M).textContent=d.length<qs.length?'Правильно с первой попытки: '+g+' из '+d.length:(g===qs.length?'Perfetto! Все ответы верные.':'Правильно с первой попытки: '+g+' из '+qs.length+'. Перечитайте соответствующие разделы.')};
+  qs.forEach(li=>li.querySelector('.qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||li.classList.contains('done'))return;
+    if(b.dataset.ok==='1'){b.classList.add('ok');if(li.dataset.r==null)li.dataset.r='1';li.classList.add('done');score()}else{b.classList.add('ko');li.dataset.r='0'}}));
+  document.title='§'+n+'. '+(T.ru||meta.ru)+' — Prontuario di grammatica';markSide(n);
+  if(secN){const el=document.getElementById('s'+n+'.'+secN);if(el){el.scrollIntoView({block:'start'});return}}
+  scrollTo(0,0);
+}
+
+/* ===== поиск ===== */
+const strip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\{§([^}]+)\}/g,'§$1').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ');
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ё/g,'е');
+const flat=x=>x==null?'':typeof x==='string'?x:Array.isArray(x)?x.map(flat).join(' · '):typeof x==='object'?Object.keys(x).filter(k=>!['lv','w','one','plain'].includes(k)).map(k=>flat(x[k])).join(' · '):'';
+function textOf(T){let a=[T.ru,T.it,T.intro];(T.sez||[]).filter(s=>lvOk(s.lv)).forEach(s=>{a.push(s.h);s.b.forEach(b=>{if(b.lv&&!lvOk(b.lv))return;a.push(flat(b))})});return strip(a.join(' · '))}
+let sT=0;
+$('#q').addEventListener('input',e=>{clearTimeout(sT);const v=e.target.value.trim();sT=setTimeout(()=>v.length<2?route():search(v),250)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';route()}});
+async function search(v){
+  CUR=null;
+  const L=ALL.filter(t=>visible(t)&&t.ok);await Promise.all(L.map(t=>load(t.n).catch(()=>null)));
+  const f=fold(v);const R=[];
+  L.forEach(t=>{const T=CACHE[t.n];const title=fold(t.ru+' '+t.it);const txt=T?textOf(T):'';const k=fold(txt).indexOf(f);
+    if(title.includes(f)||k>=0){const s=k>=0?txt.slice(Math.max(0,k-60),k+v.length+80):'';R.push({t,s,k:title.includes(f)?0:1})}});
+  R.sort((a,b)=>a.k-b.k);
+  const hl=s=>{const i=fold(s).indexOf(f);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+v.length))+'</mark>'+esc(s.slice(i+v.length))};
+  $('#main').innerHTML='<header class="t-head"><span class="kind">Поиск</span><h1>«'+esc(v)+'»</h1></header>'+(R.length?'<ul class="res">'+R.map(r=>'<li><a href="#'+r.t.n+'">§'+r.t.n+'. '+esc(r.t.ru)+' · <i>'+esc(r.t.it)+'</i></a>'+(r.s?'<small>…'+hl(r.s)+'…</small>':'')+'</li>').join('')+'</ul>':'<p class="msg">Ничего не найдено. Попробуйте другое слово — по-русски или по-итальянски.</p>');
+}
+
+/* ===== маршрутизация: #7  #7.2  #7.quiz ===== */
+let CUR=null;
+async function route(){
+  document.body.classList.remove('menu');
+  const m=decodeURIComponent(location.hash).match(/^#(\d+[a-z]?)(?:\.(\w+))?$/);
+  if(!m){CUR=null;home();return}
+  const n=m[1],t=BYN[n];
+  if(!t||!visible(t)){$('#main').innerHTML='<p class="msg">Эта тема относится к другому уровню. <a href="#">Вернуться к оглавлению</a></p>';markSide(null);return}
+  if(m[2]&&CUR===n){const el=document.getElementById('s'+n+'.'+m[2]);if(el){el.scrollIntoView({block:'start'});return}}
+  if(!t.ok){$('#main').innerHTML='<header class="t-head"><span class="kind">'+esc(t.sec.n+'. '+t.sec.ru)+'</span><h1><span class="num" style="color:var(--rosso)">§'+n+'.</span> '+esc(t.ru)+'<span class="l2">'+esc(t.it)+'</span></h1></header><p class="msg">Тема в работе и появится позже. <a href="#">Вернуться к оглавлению</a></p>';markSide(n);return}
+  $('#main').innerHTML='<p class="msg">Caricamento…</p>';
+  try{const T=await load(n);topic(T,n,m[2]);CUR=n}catch(e){$('#main').innerHTML='<p class="msg">Не удалось загрузить тему §'+n+' (файл '+esc(file(n))+'). <a href="#">Вернуться к оглавлению</a></p>'}
+}
+addEventListener('hashchange',()=>{$('#q').value='';route()});
+buildSide();route();
+})();
+</script>
+</body>
+</html>
