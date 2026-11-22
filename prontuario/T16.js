@@ -31,7 +31,7 @@ sez:[
   ["<span class='it'>Il caffè è più forte <b>del</b> tè.</span>","Сравниваются <b>два действия</b> (два инфинитива): <span class='it'>Parlare è più facile <b>che</b> scrivere.</span> <span class='r'>Говорить легче, чем писать.</span>"],
   ["<span class='it'>Sei più bravo <b>di</b> me.</span>","Перед вторым членом стоит <b>предлог</b>: <span class='it'>In Sicilia fa più caldo <b>che</b> in Lombardia.</span> <span class='r'>На Сицилии жарче, чем в Ломбардии.</span>"],
   ["","Сравниваются <b>количества</b> двух предметов: <span class='it'>Ci sono più turisti <b>che</b> abitanti.</span> <span class='r'>Туристов больше, чем жителей.</span>"]
- ]}, cap:"Практическое правило: если после «чем» в русском предложении стоит существительное или местоимение, в итальянском обычно нужен <span class='it'>di</span>; во всех остальных случаях — <span class='it'>che</span>."},
+ ], cap:"Практическое правило: если после «чем» в русском предложении стоит существительное или местоимение, в итальянском обычно нужен <span class='it'>di</span>; во всех остальных случаях — <span class='it'>che</span>."}},
  {ex:[
   ["Questo film è più lungo di quello.","Этот фильм длиннее того."],
   ["Questo film è più lungo che interessante.","Этот фильм скорее длинный, чем интересный."],
@@ -86,7 +86,7 @@ sez:[
   ["<span class='it'>cattivo</span> <span class='r'>плохой</span>","<span class='it'>peggiore</span> (<span class='it'>più cattivo</span>)","<span class='it'>il peggiore</span>","<span class='it'>pessimo</span> (<span class='it'>cattivissimo</span>)"],
   ["<span class='it'>grande</span> <span class='r'>большой</span>","<span class='it'>maggiore</span> (<span class='it'>più grande</span>)","<span class='it'>il maggiore</span>","<span class='it'>massimo</span> (<span class='it'>grandissimo</span>)"],
   ["<span class='it'>piccolo</span> <span class='r'>маленький</span>","<span class='it'>minore</span> (<span class='it'>più piccolo</span>)","<span class='it'>il minore</span>","<span class='it'>minimo</span> (<span class='it'>piccolissimo</span>)"]
- ]}, cap:"В скобках — обычные формы, которые также правильны."},
+ ], cap:"В скобках — обычные формы, которые также правильны."}},
  {ex:[
   ["Questo ristorante è migliore di quello.","Этот ресторан лучше того."],
   ["È il miglior amico di Marco.","Это лучший друг Марко."],
