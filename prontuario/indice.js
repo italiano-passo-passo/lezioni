@@ -27,7 +27,7 @@ var PRONT_INDICE = [
   {n:"13", ru:"Согласование прилагательных", it:"L'accordo dell'aggettivo", lv:"A1"},
   {n:"14", ru:"Место прилагательного", it:"La posizione dell'aggettivo", lv:"A1", piu:"A2"},
   {n:"15", ru:"Прилагательные bello, buono, quello", it:"Bello, buono, quello", lv:"A2"},
-  {n:"16", ru:"Степени сравнения прилагательных", it:"I gradi dell'aggettivo", lv:"A2"},
+  {n:"16", ru:"Степени сравнения прилагательных", it:"I gradi dell'aggettivo", lv:"A2", ok:true},
   {n:"17", ru:"Притяжательные прилагательные и местоимения", it:"I possessivi", lv:"A1", piu:"A2"},
   {n:"18", ru:"Указательные прилагательные и местоимения", it:"I dimostrativi", lv:"A1", piu:"A2"}
  ]},
@@ -72,7 +72,7 @@ var PRONT_INDICE = [
  ]},
  {n:"IX", ru:"Предлог", it:"La preposizione", temi:[
   {n:"50", ru:"Простые предлоги", it:"Le preposizioni semplici", lv:"A1"},
-  {n:"51", ru:"Слитные предлоги", it:"Le preposizioni articolate", lv:"A1"},
+  {n:"51", ru:"Слитные предлоги", it:"Le preposizioni articolate", lv:"A1", ok:true},
   {n:"52", ru:"Предлоги места", it:"Le preposizioni di luogo", lv:"A1"},
   {n:"53", ru:"Предлоги времени", it:"Le preposizioni di tempo", lv:"A1", piu:"A2"}
  ]},
