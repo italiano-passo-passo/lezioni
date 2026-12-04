@@ -141,7 +141,7 @@ const VERBI=[
  {v:'dire',frase:'ho detto «ciao»',ru:'говорить, сказать',liv:'A1',lez:'A1 base',lez2:'A1 U6 L3',tipo:'irr',pres:'dico dici dice diciamo dite dicono',pp:'detto',ger:'dicendo',reg:[['dire qc a qn','Ti dico una cosa.'],['passato prossimo: ho detto','Il cameriere ha detto: «Offre la casa!»']]},
  {v:'uscire',ru:'выходить, гулять',liv:'A1',lez:'A1 base',lez2:'A1 U6 L2',tipo:'irr',pres:'esco esci esce usciamo uscite escono',aux:'essere',reg:[['uscire con','Esco con gli amici.'],['uscire da','Esco dall’ufficio alle sei.']]},
  {v:'bere',frase:'ho bevuto un caffè',ru:'пить',liv:'A1',lez:'A1 base',lez2:'A1 U6 L4',tipo:'irr',pres:'bevo bevi beve beviamo bevete bevono',pp:'bevuto',ger:'bevendo',reg:[['bere qc','Che caldo! Ho bevuto tre granite.']],note:'Основа «старая» bev-: bevo, bevi… → bevuto.'},
- {v:'sapere',ru:'знать, уметь',liv:'A1',lez:'A1 base',tipo:'irr',pres:'so sai sa sappiamo sapete sanno',reg:[['sapere + инф. (= уметь)','So suonare la chitarra.']]},
+ {v:'sapere',ru:'знать, уметь',liv:'A2',lez:'A2 base',tipo:'irr',pres:'so sai sa sappiamo sapete sanno',reg:[['sapere + инф. (= уметь)','So suonare la chitarra.']]},
  {v:'dovere',ru:'быть должным',liv:'A1',lez:'A1 base',tipo:'irr',pres:'devo devi deve dobbiamo dovete devono',reg:[['dovere + инф.','Il telefono? Lo devo spegnere / Devo spegnerlo.']]},
  {v:'potere',ru:'мочь',liv:'A1',lez:'A1 base',tipo:'irr',pres:'posso puoi può possiamo potete possono',reg:[['potere + инф.','Posso lasciarla qui? / La posso lasciare qui?']]},
  {v:'volere',ru:'хотеть',liv:'A1',lez:'A1 base',tipo:'irr',pres:'voglio vuoi vuole vogliamo volete vogliono',reg:[['volere + инф.','I biglietti? Li voglio comprare / Voglio comprarli.']]},
@@ -176,7 +176,7 @@ const VERBI=[
  {v:'sopportare',ru:'терпеть',liv:'A2',lez:'A2 U3 L3',tipo:'are',reg:[['non sopportare qc / qn','Non sopporto le persone che parlano ad alta voce.']]},
  {v:'chiacchierare',ru:'болтать',liv:'A2',lez:'A2 U3 L3',tipo:'are',reg:[['chiacchierare con','Chiacchiero con le amiche.']]},
  {v:'acquistare',ru:'покупать',liv:'A2',lez:'A2 U3 L3',tipo:'are',reg:[['acquistare qc','Le conviene acquistare i biglietti via internet.']]},
- {v:'aspettare',ru:'ждать',liv:'A2',lez:'A2 U3 L3',tipo:'are',a1:true,reg:[['aspettare qc / qn (без предлога!)','Aspettiamo la pausa.']]},
+ {v:'aspettare',ru:'ждать',liv:'A1',lez:'A1 base',lez2:'A2 U3 L3',tipo:'are',a1:true,reg:[['aspettare qc / qn (без предлога!)','Aspettiamo la pausa.']]},
  {v:'discutere',frase:'ho discusso con Marco',ru:'спорить, обсуждать',liv:'A2',lez:'A2 U3 L3',tipo:'ere',pp:'discusso',reg:[['discutere con qn','discutere con chi le occupa'],['discutere di qc','Discutiamo del programma.']]},
  {v:'dipendere',frase:'è dipeso dal tempo',ru:'зависеть',liv:'A2',lez:'A2 U3 L3',tipo:'ere',pp:'dipeso',aux:'essere',reg:[['dipendere da','Dipende dal prezzo.']]},
  {v:'convenire',ru:'быть выгодным',liv:'A2',lez:'A2 U3 L3',tipo:'irr',pres:'convengo convieni conviene conveniamo convenite convengono',pp:'convenuto',aux:'essere',reg:[['convenire a qn','Le conviene comprarli online. · Ti conviene…']],note:'Чаще всего в 3-м лице: conviene, convengono.'},
@@ -216,6 +216,24 @@ const VERBI=[
  {v:'succedere',ru:'случаться',liv:'A1',lez:'A1 base',plus:true,tipo:'ere',pp:'successo',aux:'essere',frase:'Cos’è successo?',reg:[['succedere a qn','Cos’è successo a Marco?']],note:'Почти всегда в 3-м лице: succede, è successo.'},
  {v:'scendere',ru:'спускаться, выходить (из транспорта)',liv:'A1',lez:'A1 base',plus:true,tipo:'ere',pp:'sceso',aux:'essere',frase:'sono sceso/-a dal treno',reg:[['scendere da','Sono scesa dal treno a Firenze.']],note:'Противоположность salire: sono salito/-a ↔ sono sceso/-a.'},
  {v:'vivere',ru:'жить',liv:'A1',lez:'A1 base',plus:true,tipo:'ere',pp:'vissuto',frase:'ho vissuto a Mosca',reg:[['vivere a / in','Ho vissuto due anni a Mosca.']],note:'= abitare: abito a Roma = vivo a Roma.'},
+ /* ---- A1 · base: глаголы, пройденные в уроках A1 (добавлено 04.12.2026) ---- */
+ {v:'abitare',ru:'жить, проживать',liv:'A1',lez:'A1 base',tipo:'are',reg:[['abitare a + город','Abito a Mosca.'],['abitare in + страна, район, улица','Abito in Italia, in centro, in via Roma.']]},
+ {v:'amare',ru:'любить',liv:'A1',lez:'A1 base',tipo:'are',reg:[['amare qc / qn','Amo l’Italia.']]},
+ {v:'ascoltare',ru:'слушать',liv:'A1',lez:'A1 base',tipo:'are',reg:[['ascoltare qc / qn (без предлога!)','Ascolto la musica. Ascolta l’insegnante!']]},
+ {v:'compilare',ru:'заполнять (бланк, анкету)',liv:'A1',lez:'A1 base',tipo:'are',reg:[['compilare un modulo','Compila il modulo, per favore.']]},
+ {v:'cucinare',ru:'готовить (еду)',liv:'A1',lez:'A1 base',tipo:'are',reg:[['cucinare qc','La sera cucino la pasta.']]},
+ {v:'giocare',ru:'играть',liv:'A1',lez:'A1 base',tipo:'are',reg:[['giocare a + игра, спорт','Gioco a calcio. Giochiamo a carte.']],note:'Перед i пишем h, чтобы сохранить звук [к]: giochi, giochiamo.'},
+ {v:'guardare',ru:'смотреть',liv:'A1',lez:'A1 base',tipo:'are',reg:[['guardare qc / qn (без предлога!)','Guardo la TV. Guardiamo un film.']]},
+ {v:'imparare',ru:'учить (самому), учиться',liv:'A1',lez:'A1 base',tipo:'are',reg:[['imparare qc','Imparo l’italiano.'],['imparare a + инф.','Imparo a cucinare.']]},
+ {v:'insegnare',ru:'преподавать, учить (кого-то)',liv:'A1',lez:'A1 base',tipo:'are',reg:[['insegnare qc a qn','Insegno l’italiano a Marco.'],['insegnare a + инф.','Mi insegni a ballare?']]},
+ {v:'lavorare',ru:'работать',liv:'A1',lez:'A1 base',tipo:'are',reg:[['lavorare in / a / da','Lavoro in ufficio. Lavoro a Milano. Lavoro da casa.'],['lavorare come','Lavoro come insegnante.']]},
+ {v:'pagare',ru:'платить',liv:'A1',lez:'A1 base',tipo:'are',reg:[['pagare qc','Pago il conto. Pago l’affitto.'],['pagare con','Pago con la carta.']],note:'Перед i пишем h, чтобы сохранить звук [г]: paghi, paghiamo.'},
+ {v:'trovare',ru:'находить',liv:'A1',lez:'A1 base',tipo:'are',reg:[['trovare qc','Non trovo le chiavi!'],['andare a trovare qn (= навестить)','Vado a trovare la nonna.']]},
+ {v:'visitare',ru:'посещать, осматривать',liv:'A1',lez:'A1 base',tipo:'are',reg:[['visitare una città, un museo','Visitiamo Roma.']],note:'Людей навещают не с visitare, а с andare a trovare: Vado a trovare la nonna.'},
+ {v:'ripetere',ru:'повторять',liv:'A1',lez:'A1 base',tipo:'ere',reg:[['ripetere qc','Può ripetere, per favore?']]},
+ {v:'offrire',ru:'предлагать, угощать',liv:'A1',lez:'A1 base',tipo:'ire',pp:'offerto',reg:[['offrire qc a qn','Offro un caffè a Marco.'],['offre la casa (= за счёт заведения)','Il dolce? Offre la casa!']]},
+ {v:'sentire',ru:'чувствовать, слышать',liv:'A1',lez:'A1 base',tipo:'ire',reg:[['sentire qc','Senti la musica?'],['Senti! (обращение)','Senti, vuoi un caffè?']]},
+ {v:'spedire',ru:'отправлять',liv:'A1',lez:'A1 base',tipo:'isc',reg:[['spedire qc a qn','Spedisco una cartolina a mia madre.']]}
 ];
 /* ================================================================ */
 
