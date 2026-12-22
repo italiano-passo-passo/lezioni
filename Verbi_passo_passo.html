@@ -167,7 +167,7 @@ const VERBI=[
  {v:'chiamarsi',ru:'называться, звать',liv:'A1',lez:'A1 base',tipo:'are'},
  {v:'svegliarsi',ru:'просыпаться',liv:'A1',lez:'A1 base',tipo:'are'},
  /* ---- A2 · Unità 3 «Ti va di venire?» · Lezione 3 «Una serata a teatro» ---- */
- {v:'spegnere',frase:'ho spento il telefono',ru:'выключать',liv:'A2',lez:'A2 U3 L3',tipo:'irr',pres:'spengo spegni spegne spegniamo spegnete spengono',pp:'spento',reg:[['spegnere qc','Il telefono possiamo spegnerlo.']]},
+ {v:'spegnere',frase:'ho spento il telefono',ru:'выключать',liv:'A2',lez:'A2 U3 L3',lez2:'A2 U5 L3',tipo:'irr',pres:'spengo spegni spegne spegniamo spegnete spengono',pp:'spento',reg:[['spegnere qc','Il telefono possiamo spegnerlo.'],['императив + местоимение','La TV? Spegnila!']]},
  {v:'starnutire',ru:'чихать',liv:'A2',lez:'A2 U3 L3',tipo:'isc'},
  {v:'tossire',ru:'кашлять',liv:'A2',lez:'A2 U3 L3',tipo:'ire',note:'Можно и с -isc-: tossisco, tossisci…'},
  {v:'innervosirsi',ru:'разнервничаться',liv:'A2',lez:'A2 U3 L3',tipo:'isc',reg:[['innervosirsi per qc','Mi sono innervosita per il rumore.']]},
@@ -258,7 +258,20 @@ const VERBI=[
  {v:'approfittare',ru:'воспользоваться (случаем, временем)',liv:'A2',lez:'A2 U5 L2',tipo:'are',reg:[['approfittare di qc','Approfitta di ogni pausa per fare un po’ di moto!'],['approfittare di qc per + инф.','Ho approfittato del sole per fare una passeggiata.']],note:'С предлогом di: approfittare della pausa, dell’occasione.'},
  {v:'muoversi',frase:'mi sono mosso/-a',ru:'двигаться',liv:'A2',lez:'A2 U5 L2',tipo:'ere',pp:'mosso',reg:[['muoversi un po’','Faccio la strada più lunga, così mi muovo un po’.']],note:'Основа muov-: mi muovo, ti muovi… Причастие — mosso.'},
  {v:'apparecchiare',ru:'накрывать на стол',liv:'A2',lez:'A2 U5 L2',tipo:'are',reg:[['apparecchiare la tavola','Va’ in cucina e apparecchia la tavola!']],note:'tu apparecchi — одна i.'},
- {v:'aggiungere',frase:'ho aggiunto il sale',ru:'добавлять',liv:'A2',lez:'A2 U5 L2',tipo:'ere',pp:'aggiunto',reg:[['aggiungere qc a qc','È insipida: aggiungi un po’ di sale!']]}
+ {v:'aggiungere',frase:'ho aggiunto il sale',ru:'добавлять',liv:'A2',lez:'A2 U5 L2',tipo:'ere',pp:'aggiunto',reg:[['aggiungere qc a qc','È insipida: aggiungi un po’ di sale!']]},
+ {v:'assaggiare',ru:'пробовать (на вкус)',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['assaggiare qc','Il ripieno è pronto: assaggialo!']],note:'tu assaggi, noi assaggiamo (одна i). Пробовать на вкус — assaggiare; пробовать, пытаться — provare.'},
+ {v:'tagliare',ru:'резать',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['tagliare qc (a quadratini, a fette)','Prendi la pasta e tagliala a quadratini.']],note:'tu tagli, noi tagliamo (одна i).'},
+ {v:'stendere',frase:'ho steso la pasta',ru:'раскатывать (тесто)',liv:'A2',lez:'A2 U5 L3',tipo:'ere',pp:'steso',reg:[['stendere la pasta con il matterello','Stendi la pasta: deve essere sottile.']]},
+ {v:'coprire',frase:'ho coperto l’impasto',ru:'накрывать',liv:'A2',lez:'A2 U5 L3',tipo:'ire',pp:'coperto',reg:[['coprire qc','Coprilo e lascialo riposare mezz’ora.']],note:'Причастие как у aprire: aperto, coperto.'},
+ {v:'scolare',ru:'сливать воду (с пасты)',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['scolare la pasta','La pasta è pronta: scolala subito!']]},
+ {v:'buttare',ru:'выбрасывать; бросать',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['buttare (via) qc','Non buttarli: mangiali tu!'],['buttare la pasta (= засыпать пасту в кипящую воду)','L’acqua bolle: butta la pasta!']]},
+ {v:'cuocere',frase:'ho cotto i tortellini',ru:'варить, готовить (на огне, в духовке)',liv:'A2',lez:'A2 U5 L3',tipo:'irr',pres:'cuocio cuoci cuoce cuociamo cuocete cuociono',pp:'cotto',reg:[['cuocere qc in (nel brodo, nel forno)','Cuocili nel brodo, mai con la panna!']],note:'cuocere — конкретно варить, печь; cucinare — готовить вообще.'},
+ {v:'togliere',frase:'ho tolto il sugo dal fuoco',ru:'убирать, снимать',liv:'A2',lez:'A2 U5 L3',tipo:'irr',pres:'tolgo togli toglie togliamo togliete tolgono',pp:'tolto',reg:[['togliere qc da','Il sugo brucia: toglilo dal fuoco!']],note:'Как scegliere: в io и loro появляется g (tolgo, tolgono).'},
+ {v:'rompere',frase:'ho rotto le uova',ru:'разбивать, ломать',liv:'A2',lez:'A2 U5 L3',tipo:'ere',pp:'rotto',reg:[['rompere qc','Rompi le uova e mettile dentro.']]},
+ {v:'sostenere',ru:'поддерживать',liv:'A2',lez:'A2 U5 L3',tipo:'irr',pres:'sostengo sostieni sostiene sosteniamo sostenete sostengono',pp:'sostenuto',reg:[['sostenere qn / qc','I prodotti locali? Sostienili!']],note:'Спрягается как tenere и venire: sostengo, sostieni.'},
+ {v:'aiutare',ru:'помогать',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['aiutare qn (кого? — прямое!)','Marco è da solo: aiutalo!'],['aiutare qn a + инф.','Mi aiuti a preparare la cena?']],note:'По-русски «помогать кому?», по-итальянски «aiutare кого?»: lo aiuto, la aiuto.'},
+ {v:'trattarsi',ru:'относиться к себе; trattarsi bene — баловать себя',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['trattarsi bene','Anche se sei solo, trattati bene!']],note:'Ударение: tràttati! (на первый слог).'},
+ {v:'preoccuparsi',ru:'волноваться, беспокоиться',liv:'A2',lez:'A2 U5 L3',tipo:'are',reg:[['preoccuparsi per qn / qc','Mi preoccupo per la nonna.'],['«Не волнуйся!» — два варианта','Non ti preoccupare! = Non preoccuparti!']]},
 ];
 /* ================================================================ */
 
