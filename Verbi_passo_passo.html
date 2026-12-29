@@ -238,6 +238,9 @@ const VERBI=[
  {v:'costare',ru:'стоить',liv:'A1',lez:'A1 U4 L3',lez2:'A1 U7 L1',tipo:'are',aux:'essere',reg:[['costa + ед. ч. · costano + мн. ч.','Il divano costa 650 euro. Le sedie costano 120 euro.'],['Quant’è? (= сколько с меня?)','Quant’è? — Sono dieci euro.'],['Quanto costa? / Quanto costano?','Quanto costa la lampada?']],note:'Обычно только в 3-м лице. В прошедшем — с essere: è costato / è costata.'},
  {v:'desiderare',ru:'желать, хотеть',liv:'A1',lez:'A1 U7 L1',tipo:'are',reg:[['Desidera? (продавец покупателю)','Buongiorno, desidera? — Due etti di prosciutto, per piacere.'],['desiderare qc','Desidera altro? — No, nient’altro, grazie.']]},
  {v:'adorare',ru:'обожать',liv:'A1',lez:'A1 U7 L2',tipo:'are',reg:[['adorare qc / qn (без предлога!)','Il gorgonzola? Lo adoro!']]},
+ {v:'mettersi',frase:'mi sono messo/-a il cappotto',ru:'надевать',liv:'A1',lez:'A1 U10 L1',tipo:'ere',pp:'messo',reg:[['mettersi qc (вещь)','Mi metto il cappotto.'],['Che cosa ti metti?','Per la festa mi metto un vestito.']],note:'mi metto = надеваю на себя; metto = кладу, ставлю.'},
+ {v:'vestirsi',frase:'mi sono vestito/-a',ru:'одеваться',liv:'A1',lez:'A1 U10 L1',tipo:'ire',pp:'vestito',reg:[['vestirsi in modo… (как?)','Mi vesto in modo sportivo.']],note:'Без -isc-: mi vesto, ti vesti, si veste. Назвать вещь → mettersi: mi metto i jeans.'},
+ {v:'portare',frase:'ho portato una torta',ru:'носить (одежду, очки); нести, приносить',liv:'A1',lez:'A1 U10 L1',tipo:'are',reg:[['portare qc (одежда)','Porto gli occhiali.'],['portare qc a qn / a casa','Porto il pane a casa.'],['portare fortuna','Il rosso porta fortuna.']]},
  {v:'versare',frase:'ho versato il vino',ru:'лить, наливать',liv:'A1',lez:'A1 U7 L3',tipo:'are',reg:[['versare qc in (жидкость)','Si versa l’olio in padella.']]},
  {v:'mescolare',frase:'ho mescolato il sugo',ru:'перемешивать',liv:'A1',lez:'A1 U7 L3',tipo:'are',reg:[['mescolare qc','Il ragù si mescola con il cucchiaio.']]},
  {v:'condire',frase:'ho condito l’insalata',ru:'заправлять (еду)',liv:'A1',lez:'A1 U7 L3',tipo:'isc',reg:[['condire qc con','L’insalata si condisce con l’olio d’oliva.']]},
@@ -371,7 +374,7 @@ if(URLP.get('lez')&&VERBI.some(d=>d.lez===URLP.get('lez')||d.lez2===URLP.get('le
 function chips(id,key,vals){const box=$(id);vals.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='chip'+(v===F[key]?' on':'');b.textContent=v;b.onclick=()=>{F[key]=v;box.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));apply()};box.append(b)})}
 chips('#fLiv','liv',['Tutti','A1','A2']);
 chips('#fTipo','tipo',['Tutti','regolari','-isc-','irregolari','riflessivi','con essere']);
-const lez=['Tutte',...[...new Set(VERBI.flatMap(d=>[d.lez,d.lez2,d.lez3,d.lez4].filter(Boolean)))].sort()];
+const lez=['Tutte',...[...new Set(VERBI.flatMap(d=>[d.lez,d.lez2,d.lez3,d.lez4].filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'it',{numeric:true}))];
 $('#fLez').innerHTML=lez.map(l=>'<option>'+l+'</option>').join('');$('#fLez').value=F.lez;$('#fLez').onchange=e=>{F.lez=e.target.value;apply()};
 $('#q').addEventListener('input',e=>{F.q=norm(e.target.value);apply()});
 $('#openAll').onclick=()=>items.forEach(x=>{if(!x.el.hidden)x.el.open=true});
