@@ -251,7 +251,7 @@ const VERBI=[
  {v:'condire',frase:'ho condito l’insalata',ru:'заправлять (еду)',liv:'A1',lez:'A1 U7 L3',tipo:'isc',reg:[['condire qc con','L’insalata si condisce con l’olio d’oliva.']]},
  {v:'spiegare',frase:'ho spiegato la ricetta',ru:'объяснять',liv:'A1',lez:'A1 U7 L3',tipo:'are',reg:[['spiegare qc a qn (кому?)','Chiara spiega le regole a Mark.']],note:'tu spieghi, noi spieghiamo (с буквой h).'},
  {v:'affettare',ru:'нарезать ломтиками',liv:'A1',lez:'A1 U7 L2',tipo:'are',reg:[['affettare qc','Il negoziante affetta la mortadella.'],['affettato sottile (нарезанный тонко)','Il salame lo vorrei affettato sottile.']]},
- {v:'ringraziare',ru:'благодарить',liv:'A1',lez:'A1 U7 L2',tipo:'are',reg:[['ringraziare qn (кого? — прямое дополнение)','La ringrazio, signora!']],note:'tu ringrazi, noi ringraziamo (одна i).'},
+ {v:'ringraziare',ru:'благодарить',liv:'A1',lez:'A1 U7 L2',lez2:'A2 U7 L2',tipo:'are',reg:[['ringraziare qn (кого? — прямое дополнение)','La ringrazio, signora!'],['ringraziare per qc','La ringrazio per la Sua risposta.']],note:'tu ringrazi, noi ringraziamo (одна i).'},
  {v:'stagionare',ru:'выдерживать (сыр, ветчину)',liv:'A1',lez:'A1 U7 L2',tipo:'are',reg:[['stagionare qc','Il Parmigiano lo stagionano almeno dodici mesi.']]},
  {v:'spedire',ru:'отправлять',liv:'A1',lez:'A1 base',tipo:'isc',reg:[['spedire qc a qn','Spedisco una cartolina a mia madre.']]},
  {v:'trovarsi',frase:'mi sono trovato/-a bene',ru:'чувствовать себя (где-то), нравиться',liv:'A2',lez:'A2 U4 L1',tipo:'are',reg:[['trovarsi bene / male + место','Al villaggio mi sono trovato benissimo.'],['Come ti sei trovato/-a?','Come ti sei trovata in agriturismo?']]},
@@ -302,6 +302,14 @@ const VERBI=[
  {v:'alzare',ru:'поднимать',liv:'A2',lez:'A2 U6 L1',lez2:'A2 U6 L3',tipo:'are',reg:[['императив на voi','Alzate le braccia! · Alzatevi!'],['alzare qc','Alza le braccia!'],['alzarsi (= вставать)','Mi alzo alle sette.']]},
  {v:'fumare',ru:'курить',liv:'A2',lez:'A2 U6 L2',tipo:'are',reg:[['fumare','Non fumi! (Lei) · Non fumare! (tu)']]},
  {v:'accomodarsi',ru:'проходить, присаживаться',liv:'A2',lez:'A2 U6 L2',tipo:'are',reg:[['приглашаем войти или сесть','Prego, si accomodi! (Lei) · Accomodati! (tu)']]},
+ {v:'bisogna',ru:'нужно, надо',liv:'A2',lez:'A2 U7 L2',tipo:'are',imp:'bisogna',reg:[['bisogna + инф. (правило для всех)','Bisogna parlare inglese.'],['bisogna essere + прилагательное во мн. числе','Bisogna essere puntuali.'],['non bisogna + инф. (= нельзя, не следует)','Non bisogna arrivare in ritardo.']],note:'Форма одна: bisogna. Если известно, кто: devo, devi, deve. Если нужен предмет: ho bisogno di.'},
+ {v:'assumere',ru:'брать на работу',liv:'A2',lez:'A2 U7 L2',tipo:'ere',pp:'assunto',reg:[['assumere qn (кого?)','Assumiamo Francesca? · Il direttore ha assunto un cuoco.']]},
+ {v:'inviare',ru:'отправлять',liv:'A2',lez:'A2 U7 L2',tipo:'are',pres:'invio invii invia inviamo inviate inviano',reg:[['inviare qc a qn','Le invio il mio curriculum.']],note:'= mandare, но официальнее.'},
+ {v:'frequentare',ru:'посещать, учиться (в школе, на курсах)',liv:'A2',lez:'A2 U7 L2',tipo:'are',reg:[['frequentare qc (без предлога)','Ho frequentato il liceo linguistico.']]},
+ {v:'risiedere',ru:'проживать (официально)',liv:'A2',lez:'A2 U7 L2',tipo:'ere',reg:[['risiedere a + город','Risiedo a Milano.']],note:'Слово из документов и писем. В разговоре: abitare, vivere.'},
+ {v:'diplomarsi',ru:'окончить школу',liv:'A2',lez:'A2 U7 L2',tipo:'are',reg:[['diplomarsi','Mi sono diplomata nel 2020.']],note:'О школе. Об университете: laurearsi.'},
+ {v:'progettare',ru:'проектировать',liv:'A2',lez:'A2 U7 L2',tipo:'are',reg:[['progettare qc','Leonardo sa progettare edifici.']]},
+ {v:'porgere',ru:'подавать, протягивать',liv:'A2',lez:'A2 U7 L2',tipo:'ere',pp:'porto',reg:[['porgere qc a qn','Le porgo cordiali saluti. (= с уважением, в письме)']]},
  {v:'laurearsi',ru:'окончить университет',liv:'A2',lez:'A2 U7 L1',tipo:'are',reg:[['laurearsi in + специальность','Matteo si è laureato in economia.']],note:'Только об университете. О школе: finire il liceo.'},
  {v:'iscriversi',frase:'mi sono iscritto/-a a un corso',ru:'записаться, поступить',liv:'A2',lez:'A2 U7 L1',tipo:'ire',pp:'iscritto',reg:[['iscriversi a + курс, университет','Mi iscriverò a un corso di cucina.']],note:'Без -isc- в спряжении: mi iscrivo, ti iscrivi.'},
  {v:'accettare',ru:'принимать, соглашаться',liv:'A2',lez:'A2 U7 L1',tipo:'are',reg:[['accettare qc','Fabiano accetterà il posto.'],['accettare di + инф.','Ho accettato di lavorare il sabato.']]},
@@ -356,7 +364,7 @@ function card(d){
   const ppx=ppIrr?'<span class="x">'+b.pp+'</span>':b.pp;
   const pass=d.passTxt?d.passTxt:b.reg.rif?('mi sono '+ppx.replace(/o(<\/span>)?$/,'o$1/a')+' · ci siamo '+ppx.replace(/o(<\/span>)?$/,'i$1/e'))
             :b.ess?('sono '+ppx.replace(/o(<\/span>)?$/,'o$1/a')+' · siamo '+ppx.replace(/o(<\/span>)?$/,'i$1/e'))
-            :d.imp?'<span style="color:var(--soft)">В A1 о погоде говорим только в presente.</span>':('ho '+ppx+' · abbiamo '+ppx);
+            :d.imp?'<span style="color:var(--soft)">'+(d.v==='bisogna'?'В passato prossimo не употребляется.':'В A1 о погоде говорим только в presente.')+'</span>':('ho '+ppx+' · abbiamo '+ppx);
   const auxh=d.imp?'':(' · <span style="font:600 .85rem var(--body);color:'+(b.ess?'var(--rosso)':'var(--mare)')+'">con '+(b.ess?'essere 🏠':'avere')+'</span>');
   const gx=d.ger?'<span class="x">'+b.ger+'</span>':b.ger;
   const stare=d.passTxt?'—':d.imp?('sta '+gx):b.reg.rif?('mi sto '+b.ger.replace(/o$/,'o')+' / sto '+b.ger+'mi'):('sto '+gx);
